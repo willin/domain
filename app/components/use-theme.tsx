@@ -1,5 +1,4 @@
 import React, {
-  useRef,
   type ReactNode,
   createContext,
   useState,
@@ -18,44 +17,46 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 ThemeContext.displayName = 'ThemeContext';
 
 const prefersLightMQ = '(prefers-color-scheme: light)';
+const THEME_STORAGE_KEY = 'theme';
+
+function isTheme(value: string | null): value is string {
+  return !!value && themes.some(({ id }) => id === value);
+}
 
 export function ThemeProvider({
   children,
-  themeAction = '/api/theme',
   specifiedTheme
 }: {
   children: ReactNode;
-  themeAction: string;
-  specifiedTheme: string | null;
+  specifiedTheme?: string | null;
 }) {
   const [theme, setTheme] = useState<string | null>(() => {
-    if (specifiedTheme) {
-      return themes.find(({ id }) => id === specifiedTheme)
-        ? specifiedTheme
-        : null;
+    if (specifiedTheme && isTheme(specifiedTheme)) {
+      return specifiedTheme;
     }
-
-    if (typeof window !== 'object') return null;
-    return window.matchMedia(prefersLightMQ).matches
-      ? defaultLightTheme
-      : defaultDarkTheme;
+    return defaultLightTheme;
   });
 
-  const mountRun = useRef(false);
-
   useEffect(() => {
-    if (!mountRun.current) {
-      mountRun.current = true;
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (isTheme(saved)) {
+      setTheme(saved);
+      document.documentElement.setAttribute('data-theme', saved);
       return;
     }
-    if (!theme) return;
 
-    // eslint-disable-next-line @typescript-eslint/no-floating-promises
-    fetch(`${themeAction}`, {
-      method: 'POST',
-      body: JSON.stringify({ theme })
-    });
-  }, [theme, themeAction]);
+    const next = window.matchMedia(prefersLightMQ).matches
+      ? defaultLightTheme
+      : defaultDarkTheme;
+    setTheme(next);
+    document.documentElement.setAttribute('data-theme', next);
+  }, []);
+
+  useEffect(() => {
+    if (!theme) return;
+    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia(prefersLightMQ);

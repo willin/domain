@@ -18,6 +18,13 @@
     cursor: url('/images/pointer.cur'), pointer;
   }
 
+  button:disabled,
+  button:disabled *,
+  .btn-disabled,
+  .btn-disabled * {
+    cursor: not-allowed;
+  }
+
   html {
     /* transition: background-color 0.5s linear, color 0.25s linear; */
     min-height: 100vh;

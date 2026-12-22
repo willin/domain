@@ -40,7 +40,7 @@ export default function LocaleSwitch({ title }: { [k: string]: string }) {
             <li key={key}>
               <Link
                 to={`${key === i18nConfig.fallbackLng ? '' : `/${key}`}${
-                  pathname?.replace(reg, '') || ''
+                  (pathname?.replace(reg, '') || '').replace(/\/$/, '') || ''
                 }`}
                 className={clsx('flex btn-ghost', {
                   active: key === lang

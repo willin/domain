@@ -6,17 +6,11 @@ export default function ThemeSwitch() {
   const [theme, setTheme] = useTheme();
   const onThemeClicked = (t: string) => {
     setTheme(t);
-    // eslint-disable-next-line @typescript-eslint/no-floating-promises
-    fetch('/api/theme', {
-      method: 'PUT',
-      body: JSON.stringify({ theme: t })
-    });
     document.documentElement.setAttribute('data-theme', t);
   };
 
   return (
     <div className='dropdown dropdown-end'>
-      {/* <div>The current theme is: {currentTheme}</div> */}
       <div tabIndex={0} className='btn gap-1 normal-case btn-ghost'>
         <svg
           width='20'
@@ -32,7 +26,6 @@ export default function ThemeSwitch() {
             d='M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01'
           />
         </svg>
-        {/* <span className='hidden md:inline'>{$t('change-theme-btn')}</span> */}
         <svg
           width='12px'
           height='12px'

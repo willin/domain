@@ -9,8 +9,6 @@
     "start:dev": "wrangler pages dev --compatibility-date=2023-08-15 ./public --local",
     "start": "wrangler pages dev --compatibility-date=2023-08-15 ./public",
     "typecheck": "tsc",
-    "db:list": "wrangler d1 migrations list dns",
-    "db:apply": "npx wrangler d1 migrations apply dns",
     "prepare": "husky install"
   },
   "dependencies": {
@@ -21,10 +19,7 @@
     "isbot": "^3.7.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "remix-auth": "^3.5.1",
-    "remix-auth-sso": "^0.0.2",
-    "remix-i18n": "^1.0.1",
-    "zod": "^3.22.2"
+    "remix-i18n": "^1.0.1"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20230922.0",
